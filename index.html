@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аренда жилья в Москве | MetroFlat</title>
+    <!-- Единый файл: все стили и скрипты внутри -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #1a2b3c;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / навбар */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3a4f;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 16px -8px rgba(37,99,235,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 1.5px solid #2563eb;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #eef4ff;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 48px 0 56px;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 350px;
+        }
+
+        .hero-badge {
+            background: #e0e7ff;
+            color: #2563eb;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0b1a2e;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4a5a6e;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 16px;
+            border-radius: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .search-box input {
+            flex: 3 1 200px;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: #f1f5f9;
+            outline: none;
+        }
+
+        .search-box button {
+            flex: 1 1 120px;
+            border-radius: 40px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 16px 24px;
+        }
+
+        .search-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .hero-image {
+            flex: 1 1 350px;
+            background: #cbd5e1;
+            border-radius: 40px;
+            height: 320px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="%23a0b8d4"><path d="M0 400L200 250L400 350L600 200L800 300V600H0V400Z" /><rect x="100" y="350" width="120" height="150" /><rect x="300" y="280" width="140" height="220" /><rect x="550" y="220" width="130" height="280" /></svg>');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 25px 40px -12px #1e293b80;
+        }
+
+        /* Фильтры (быстрый поиск) */
+        .filters {
+            padding: 24px 0 16px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .chip {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .chip:hover, .chip.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Секция объявлений */
+        .listings {
+            padding: 40px 0 60px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 36px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px -8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px -12px #1e293b40;
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #b9c9e0;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #fbbf24;
+            color: #1e293b;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .card-content {
+            padding: 22px 20px 24px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-address {
+            color: #64748b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.95rem;
+        }
+
+        .card-details {
+            display: flex;
+            gap: 18px;
+            margin: 16px 0;
+            color: #334155;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 12px 0 6px;
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .like {
+            background: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .like:hover {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #b91c1c;
+        }
+
+        /* преимущества */
+        .features {
+            background: white;
+            padding: 60px 0;
+            border-radius: 60px 60px 0 0;
+            margin-top: 30px;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .feature-item {
+            flex: 1 1 200px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        /* футер */
+        .footer {
+            background: #0f1825;
+            color: white;
+            padding: 50px 0 30px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #b0c4de;
+            text-decoration: none;
+        }
+
+        .footer-col {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .footer-col { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .navbar .container { flex-direction: column; gap: 16px; }
+        }
+
+        /* маленькие кнопки в карточках */
+        .metro-tag {
+            background: #e9eef3;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2d3c4c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">МетроФлэт</div>
+            <div class="nav-links">
+                <a href="#">Квартиры</a>
+                <a href="#">Комнаты</a>
+                <a href="#">Коттеджи</a>
+                <a href="#">Посуточно</a>
+                <a href="#">Контакты</a>
+                <button class="btn-outline btn">Войти</button>
+                <button class="btn">➕ Добавить</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero с формой поиска -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-badge">⚡ Срочные предложения Москва</span>
+                    <h1>Аренда жилья у метро<br>без комиссии</h1>
+                    <p>Тысячи квартир, студий и комнат. С хозяевами и проверенными агентами.</p>
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="Станция метро, район или адрес...">
+                        <button>🔍 Найти</button>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="metro-tag">м. Тверская</span>
+                        <span class="metro-tag">м. Парк культуры</span>
+                        <span class="metro-tag">м. Фрунзенская</span>
+                        <span class="metro-tag">м. Смоленская</span>
+                    </div>
+                </div>
+                <div class="hero-image"></div>
+            </div>
+        </section>
+
+        <!-- Быстрые фильтры (чипсы) -->
+        <section class="filters">
+            <div class="container">
+                <div class="filter-chips">
+                    <span class="chip active">Все варианты</span>
+                    <span class="chip">1-комнатные</span>
+                    <span class="chip">2-комнатные</span>
+                    <span class="chip">Студии</span>
+                    <span class="chip">С животными</span>
+                    <span class="chip">Рядом с метро</span>
+                    <span class="chip">Свежие объявления</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Листинг квартир (карточки) -->
+        <section class="listings">
+            <div class="container">
+                <h2 class="section-title">🔥 Актуальные предложения у метро</h2>
+                <div class="card-grid" id="listing-grid">
+                    <!-- Карточка 1 -->
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22 fill=%22%233b4b62%22><rect width=%22200%22 height=%22150%22/><circle cx=%22100%22 cy=%2260%22 r=%2230%22 fill=%22%23fbbf24%22/><rect x=%2270%22 y=%2290%22 width=%2260%22 height=%2240%22 fill=%22%238b5a2b%22 /></svg>'); background-size: cover;">
+                            <span class="card-badge">🥇 Срочно</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">2-к квартира, 54 м²</div>
+                            <div class="card-address">📍 м. Парк культуры, 5 мин</div>
+                            <div class="card-details">
+                                <span>🛏️ 2</span>
+                                <span>🛁 1</span>
+                                <span>📐 54 м²</span>
+                            </div>
+                            <div class="price">115 000 ₽ <small>/мес</small></div>
+                            <div class="card-footer">
+                                <span class="metro-tag">без комиссии</span>
+                                <button class="like">❤️ 24</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22 fill=%22%234b5b77%22><rect width=%22200%22 height=%22150%22 fill=%22%235d7a9c%22/><circle cx=%2280%22 cy=%2260%22 r=%2225%22 fill=%22%23f3f9ff%22/><rect x=%2270%22 y=%2285%22 width=%2270%22 height=%2240%22 fill=%22%239a7b4f%22/></svg>');">
+                            <span class="card-badge">⭐ Премиум</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">Студия, 38 м²</div>
+                            <div class="card-address">📍 м. Цветной бульвар, 3 мин</div>
+                            <div class="card-details">
+                                <span>🛏️ 1</span>
+                                <span>🛁 1</span>
+                                <span>📐 38 м²</span>
+                            </div>
+                            <div class="price">89 000 ₽ <small>/мес</small></div>
+                            <div class="card-footer">
+                                <span class="metro-tag">дизайн</span>
+                                <button class="like">❤️ 17</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22 fill=%22%23364c61%22><rect width=%22200%22 height=%22150%22 fill=%22%23859bbb%22/><rect x=%2240%22 y=%2250%22 width=%22120%22 height=%2250%22 fill=%22%23edd6a9%22/><circle cx=%22100%22 cy=%2280%22 r=%2215%22 fill=%22%23abc%22/></svg>');">
+                            <span class="card-badge">🐾 с животными</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">3-к квартира, 85 м²</div>
+                            <div class="card-address">📍 м. Фрунзенская, 7 мин</div>
+                            <div class="card-details">
+                                <span>🛏️ 3</span>
+                                <span>🛁 2</span>
+                                <span>📐 85 м²</span>
+                            </div>
+                            <div class="price">165 000 ₽ <small>/мес</small></div>
+                            <div class="card-footer">
+                                <span class="metro-tag">с мебелью</span>
+                                <button class="like">❤️ 8</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22 fill=%22%232c3e55%22><rect width=%22200%22 height=%22150%22 fill=%22%237197b3%22/><polygon points=%2260,80 140,80 120,120 80,120%22 fill=%22%23e3c184%22/><circle cx=%22100%22 cy=%2265%22 r=%2212%22 fill=%22%23ecf0f3%22/></svg>');">
+                            <span class="card-badge">⚡ новый ремонт</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-title">1-к квартира, 42 м²</div>
+                            <div class="card-address">📍 м. Смоленская, 4 мин</div>
+                            <div class="card-details">
+                                <span>🛏️ 1</span>
+                                <span>🛁 1</span>
+                                <span>📐 42 м²</span>
+                            </div>
+                            <div class="price">105 000 ₽ <small>/мес</small></div>
+                            <div class="card-footer">
+                                <span class="metro-tag">евроремонт</span>
+                                <button class="like">❤️ 32</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- кнопка "показать еще" -->
+                <div style="text-align: center; margin-top: 48px;">
+                    <button class="btn" style="padding: 16px 48px; font-size: 1.2rem;">➕ Показать еще 20 квартир</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Без посредников</h3>
+                        <p>Прямые договоры с собственниками</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⏱️</div>
+                        <h3>Мгновенный просмотр</h3>
+                        <p>Онлайн-показы и видеозвонки</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📑</div>
+                        <h3>Юридическая проверка</h3>
+                        <p>Каждое объявление проверено</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📍</div>
+                        <h3>Метро на карте</h3>
+                        <p>Точное расстояние до метро пешком</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <div>
+                    <h4>МетроФлэт</h4>
+                    <p style="margin: 16px 0; color:#b0c4de;">Аренда квартир в Москве у метро. Более 3000 объявлений.</p>
+                </div>
+                <div>
+                    <h4>Навигация</h4>
+                    <p><a href="#">Квартиры</a></p>
+                    <p><a href="#">Комнаты</a></p>
+                    <p><a href="#">Дома</a></p>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <p><a href="#">О проекте</a></p>
+                    <p><a href="#">Контакты</a></p>
+                    <p><a href="#">Помощь</a></p>
+                </div>
+                <div>
+                    <h4>Москва</h4>
+                    <p>📍 ул. Тверская 7</p>
+                    <p>📞 +7 (495) 777-88-99</p>
+                </div>
+            </div>
+            <hr style="border-color:#2d3b4c; margin: 40px 0 20px;">
+            <div style="text-align: center; color:#6a7f9b;">© 2025 МетроФлэт — аренда жилья в Москве (все в одном файле)</div>
+        </div>
+    </footer>
+
+    <!-- Минимум JavaScript: лайк / интерактивность (чистый html + простой js) -->
+    <script>
+        (function() {
+            // Добавим функциональность лайков (сердечек)
+            const likeButtons = document.querySelectorAll('.like');
+            likeButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const currentText = this.innerText;
+                    if (currentText.includes('❤️')) {
+                        // увеличить счетчик? просто меняем символ на ❤️‍🔥 для демо
+                        this.innerText = '❤️‍🔥 ' + (parseInt(currentText.split(' ')[1] || 0) + 1);
+                    } else {
+                        this.innerText = '❤️ 1';
+                    }
+                });
+            });
+
+            // Активные чипсы (фильтры)
+            const chips = document.querySelectorAll('.chip');
+            chips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    chips.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    // здесь можно было бы фильтровать карточки, но для демо просто показываем алерт
+                    alert(`Показаны варианты: "${this.innerText}" (демо-режим, фильтрация не реализована в статике)`);
+                });
+            });
+
+            // Кнопка поиска
+            const searchBtn = document.querySelector('.search-box button');
+            if (searchBtn) {
+                searchBtn.addEventListener('click', function() {
+                    const input = document.querySelector('.search-box input');
+                    alert(`Ищем квартиры рядом с: "${input.value || 'центр Москвы'}" (демо-поиск)`);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
